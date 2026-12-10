@@ -33,6 +33,10 @@ import com.marfeel.compass.experiences.model.ExperienceContentType
 import com.marfeel.compass.experiences.model.ExperienceFamily
 import com.marfeel.compass.experiences.model.ExperienceType
 import com.marfeel.compass.experiences.model.RecirculationLink
+import com.marfeel.compass.newsletter.Newsletters
+import com.marfeel.compass.newsletter.model.Newsletter
+import com.marfeel.compass.newsletter.model.NewsletterConsent
+import com.marfeel.compass.newsletter.model.NewsletterException
 import com.marfeel.compass.tracker.CompassTracking
 import com.marfeel.compass.tracker.multimedia.MultimediaTracking
 import kotlinx.coroutines.CoroutineScope
@@ -977,9 +981,65 @@ class MarfeelSdkPlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
                 }
             }
 
+            "newsletters.getNewsletters" -> newsletterCall(result) {
+                Newsletters.getInstance().getNewsletters().map(::encodeNewsletter)
+            }
+
+            "newsletters.getSampleEdition" -> {
+                val id = call.argument<String>("id") ?: ""
+                newsletterCall(result) { Newsletters.getInstance().getSampleEdition(id) }
+            }
+
+            "newsletters.subscribe" -> {
+                val newsletterIds = call.argument<List<String>>("newsletterIds") ?: emptyList()
+                val email = call.argument<String>("email") ?: ""
+                val consents = (call.argument<List<Map<String, Any?>>>("consents") ?: emptyList()).mapNotNull {
+                    val id = it["id"] as? String ?: return@mapNotNull null
+                    val versionId = it["versionId"] as? String ?: return@mapNotNull null
+                    NewsletterConsent(id = id, versionId = versionId)
+                }
+                newsletterCall(result) {
+                    Newsletters.getInstance().subscribe(newsletterIds, email, consents)
+                        .map { mapOf("id" to it.id, "status" to it.status) }
+                }
+            }
+
             else -> result.notImplemented()
         }
     }
+
+    /**
+     * Runs a newsletter call and answers on the main thread. A failure crosses the channel as
+     * NEWSLETTER_ERROR with the HTTP status in `details` (null when there was no answer).
+     */
+    private fun newsletterCall(result: Result, block: suspend () -> Any?) {
+        pluginScope.launch {
+            try {
+                val value = block()
+                withContext(Dispatchers.Main) { result.success(value) }
+            } catch (e: NewsletterException) {
+                withContext(Dispatchers.Main) { result.error("NEWSLETTER_ERROR", e.message, e.status) }
+            } catch (e: Exception) {
+                Log.e(TAG, "newsletters error: ${e.message}", e)
+                withContext(Dispatchers.Main) { result.error("NEWSLETTER_ERROR", e.message, null) }
+            }
+        }
+    }
+
+    private fun encodeNewsletter(newsletter: Newsletter): Map<String, Any?> = mapOf(
+        "id" to newsletter.id,
+        "name" to newsletter.name,
+        "slug" to newsletter.slug,
+        "description" to newsletter.description,
+        "image" to newsletter.image,
+        "tags" to newsletter.tags,
+        "schedule" to newsletter.schedule,
+        "timezone" to newsletter.timezone,
+        "brand" to newsletter.brand,
+        "category" to newsletter.category,
+        "subscribersOnly" to newsletter.subscribersOnly,
+        "state" to newsletter.state,
+    )
 
     private fun encodeCdpData(data: CdpData): Map<String, Any?> = mapOf(
         "masterId" to data.masterId,

@@ -544,9 +544,65 @@ public class MarfeelSdkPlugin: NSObject, FlutterPlugin {
                 }
             }
 
+        case "newsletters.getNewsletters":
+            Newsletters.shared.getNewsletters { outcome in
+                Self.answerNewsletter(outcome, result) { $0.map(Self.encodeNewsletter) }
+            }
+
+        case "newsletters.getSampleEdition":
+            let id = args?["id"] as? String ?? ""
+            Newsletters.shared.getSampleEdition(id: id) { outcome in
+                Self.answerNewsletter(outcome, result) { $0 }
+            }
+
+        case "newsletters.subscribe":
+            let newsletterIds = args?["newsletterIds"] as? [String] ?? []
+            let email = args?["email"] as? String ?? ""
+            let consents: [NewsletterConsent] = (args?["consents"] as? [[String: Any]] ?? []).compactMap {
+                guard let id = $0["id"] as? String, let versionId = $0["versionId"] as? String else { return nil }
+                return NewsletterConsent(id: id, versionId: versionId)
+            }
+            Newsletters.shared.subscribe(newsletterIds: newsletterIds, email: email, consents: consents) { outcome in
+                Self.answerNewsletter(outcome, result) { $0.map { ["id": $0.id, "status": $0.status] } }
+            }
+
         default:
             result(FlutterMethodNotImplemented)
         }
+    }
+
+    /// Answers on the main queue. A failure crosses the channel as NEWSLETTER_ERROR with the HTTP
+    /// status in `details` (nil when there was no answer).
+    private static func answerNewsletter<T>(
+        _ outcome: Result<T, NewsletterError>,
+        _ result: @escaping FlutterResult,
+        _ encode: @escaping (T) -> Any
+    ) {
+        DispatchQueue.main.async {
+            switch outcome {
+            case .success(let value):
+                result(encode(value))
+            case .failure(let error):
+                result(FlutterError(code: "NEWSLETTER_ERROR", message: error.message, details: error.status))
+            }
+        }
+    }
+
+    private static func encodeNewsletter(_ newsletter: Newsletter) -> [String: Any?] {
+        return [
+            "id": newsletter.id,
+            "name": newsletter.name,
+            "slug": newsletter.slug,
+            "description": newsletter.description,
+            "image": newsletter.image,
+            "tags": newsletter.tags,
+            "schedule": newsletter.schedule,
+            "timezone": newsletter.timezone,
+            "brand": newsletter.brand,
+            "category": newsletter.category,
+            "subscribersOnly": newsletter.subscribersOnly,
+            "state": newsletter.state,
+        ]
     }
 
     private static func encodeCdpData(_ data: CdpData) -> [String: Any?] {

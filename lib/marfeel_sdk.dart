@@ -7,3 +7,5 @@ export 'src/experiences/recirculation.dart';
 export 'src/experiences/models.dart';
 export 'src/cdp/cdp.dart';
 export 'src/cdp/models.dart';
+export 'src/newsletter/newsletters.dart';
+export 'src/newsletter/models.dart';

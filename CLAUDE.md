@@ -34,6 +34,7 @@ The plugin uses Flutter's **MethodChannel** (`com.marfeel.sdk/compass`) for Dart
 - `src/types.dart` — enums and data classes (UserType, ConversionScope, MultimediaType, MultimediaEvent, ConversionOptions, MultimediaMetadata, RFV). `UserType` crosses the channel as its int value: `anonymous = 0`, `logged = 2`, `paid = 3`, anything else is custom; both native plugins map `0` and `1` (the legacy anonymous value) to the native anonymous type, which the native SDKs send as `0`.
 - `src/cdp/cdp.dart` — `Cdp` facade: identity (`setIdentity`/`deleteIdentity`/`getUserProfile`/`getMasterId`, hashing helpers, `CdpIdentityTypes`), publisher consents (`trackConsent`/`getConsent`/`hasConsent`), device-owned segments (`addCdpSegment`/`setCdpSegments`/…), Server Segments / Properties, and meters. Identity is gated by `initialize(enableCdp: true)` + CMP consent on the native side; publisher consents only by `enableCdp`. All calls are async over the channel. Old flat names (`cdpDoIdentityLink`, `getCdpData`, `getCdpMasterId`) stay as deprecated delegates — the public surface is add-only (`test/cdp_public_surface_test.dart`).
 - `src/cdp/models.dart` — CDP data classes (CdpData, CdpRfv, CdpIdentityTypes, CdpConsent*, MeterState, MeterWindow, MeterNotFoundError). The CDP logic lives in the native SDKs; Dart only carries these values. `CompassTracking.resetUser` / `getUserSegments` / `getUserVars` live in `compass_tracking.dart`.
+- `src/newsletter/newsletters.dart` + `models.dart` — `Newsletters` facade (`getNewsletters`, `getSampleEdition`, `subscribe`) over the native `Newsletters` modules (Android ≥ 1.20.0, iOS ≥ 2.20.0). Unlike the rest of the plugin it throws: both native plugins answer a failure as `PlatformException` code `NEWSLETTER_ERROR` with the HTTP status in `details` (null when there was no answer), and Dart maps it to `NewsletterException(status, message)`.
 - `src/method_channel.dart` — shared `MethodChannel` constant
 
 ### Native layers
@@ -41,8 +42,8 @@ The plugin uses Flutter's **MethodChannel** (`com.marfeel.sdk/compass`) for Dart
 - **iOS** (`ios/Classes/MarfeelSdkPlugin.swift`) — Swift plugin mapping method channel calls to `CompassTracker`/`CompassTrackerMultimedia`.
 
 ### Native SDK dependencies
-- Android: `com.marfeel.compass:views:1.19.1` (from `https://repositories.mrf.io/nexus/repository/mvn-marfeel-public/`)
-- iOS: `MarfeelSDK-iOS ~> 2.19.1` (CocoaPods)
+- Android: `com.marfeel.compass:views:1.20.0` (from `https://repositories.mrf.io/nexus/repository/mvn-marfeel-public/`)
+- iOS: `MarfeelSDK-iOS ~> 2.20.0` (CocoaPods). The trunk has no version after 2.19.1, so an app (and `example/ios/Podfile`) must add `pod 'MarfeelSDK-iOS', :git => ..., :tag => '2.20.0'` for the dependency to resolve.
 
 Experiments are evaluated by the native SDKs (Android ≥ 1.19.0, iOS ≥ 2.19.0). The control arm of an experiment is returned by `Experiences.fetchExperiences` like any other experience, marked with `experimentation` (`Experimentation(isControl, name)`, `null` outside an experiment); both plugins encode it in `encodeExperience`. The plugins keep the native `Experience` objects in a cache keyed by id, so `Experiences.track*` calls made from Dart still send the test version (`tv`).
 

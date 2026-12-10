@@ -15,7 +15,7 @@ Flutter plugin for the [Marfeel Compass](https://www.marfeel.com) analytics SDK.
 
 ```yaml
 dependencies:
-  marfeel_sdk: ^0.2.4
+  marfeel_sdk: ^0.2.5
 ```
 
 ### Android setup
@@ -34,7 +34,13 @@ allprojects {
 
 ### iOS setup
 
-No additional setup required. The native SDK is installed automatically via CocoaPods.
+The native iOS SDK is no longer published to the CocoaPods trunk (its last version there is 2.19.1). Add its git tag to the target of your app in `ios/Podfile`, so CocoaPods can install the version this plugin needs:
+
+```ruby
+pod 'MarfeelSDK-iOS', :git => 'https://github.com/Marfeel/MarfeelSDK-iOS.git', :tag => '2.20.0'
+```
+
+If your `Podfile.lock` has an earlier version, run `pod update MarfeelSDK-iOS` in the `ios` folder.
 
 ## Quick start
 
@@ -270,6 +276,36 @@ try {
 > which remain unchanged. `cdpDoIdentityLink`, `getCdpData` and
 > `getCdpMasterId` are deprecated aliases of `setIdentity`, `getUserProfile`
 > and `getMasterId`.
+
+### Newsletters
+
+List the newsletters of your site, show a sample edition and subscribe the reader. The answers are the same as in the web SDK.
+
+```dart
+try {
+  // id, name, slug, description, image, brand, category, subscribersOnly, tags, schedule, timezone, state
+  final newsletters = await Newsletters.getNewsletters();
+
+  // The HTML of the latest sent edition. Show it in a WebView with JavaScript turned off
+  final html = await Newsletters.getSampleEdition(newsletters.first.id);
+
+  // Subscribe the reader. The consents are optional (10 at most)
+  final results = await Newsletters.subscribe(
+    [newsletters.first.id],
+    'reader@example.com',
+    consents: [NewsletterConsent(id: 'newsletter-terms', versionId: '<placement-id>')],
+  );
+  // One answer for each newsletter: accepted or not_found
+} on NewsletterException catch (e) {
+  print('status ${e.status}: ${e.message}');
+}
+```
+
+- `state` is `subscribed` or `not_subscribed`. It is there only when the SDK already has the reader's Master ID: initialize with `enableCdp: true` and track a page or a screen first. The SDK does not wait for it.
+- `subscribersOnly` is display data only. `subscribe` does not check membership: for newsletters reserved to members, subscribe from your server.
+- `accepted` does not confirm that the reader is subscribed: call `getNewsletters` again.
+- Each call has a limit of 3 seconds. A failed call throws a `NewsletterException` with the HTTP `status` (`400`, `403`, `404`, `429`, `503`) and a `message`. `status` is `null` for a timeout (message `timeout`), a network error, or an SDK that is not initialized.
+- Unsubscribing is not in the SDK: use the subscribe and unsubscribe API from your server.
 
 ### Multimedia tracking
 

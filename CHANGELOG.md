@@ -1,3 +1,10 @@
+## 0.2.5
+
+- Newsletters: `Newsletters.getNewsletters` lists the newsletters of your site with the reader's `state` and `subscribersOnly`, `Newsletters.getSampleEdition` returns the HTML of the latest sent edition, and `Newsletters.subscribe` subscribes the reader, with the same answers as the web SDK. A failed call throws a `NewsletterException` with the HTTP `status` and a `message`; each call has a limit of 3 seconds.
+- iOS: fixes a crash a few seconds after launch with `enableCdp: true` (in `MarfeelSDK-iOS` 2.18.14 to 2.19.2).
+- Android: bumped `com.marfeel.compass:views` to `1.20.0`.
+- iOS: bumped `MarfeelSDK-iOS` to `~> 2.20.0`.
+
 ## 0.2.4
 
 - Test groups can take their variant from a user var your app sets, when the group is configured that way in Experience Manager. Set the var with `CompassTracking.setUserVar` before calling `Experiences.fetchExperiences`. A reader whose value is missing or not mapped is out of the test: no experience from the group is returned and no variant is recorded, unless the group has a fallback variant.

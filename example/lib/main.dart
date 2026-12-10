@@ -3,6 +3,7 @@ import 'package:marfeel_sdk/marfeel_sdk.dart';
 
 import 'screens/article_screen.dart';
 import 'screens/experiences_screen.dart';
+import 'screens/newsletters_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/video_screen.dart';
@@ -53,6 +54,7 @@ class _MainScreenState extends State<MainScreen> {
     HomeScreen(),
     VideoScreen(),
     ExperiencesScreen(),
+    NewslettersScreen(),
     SettingsScreen(),
   ];
 
@@ -69,6 +71,7 @@ class _MainScreenState extends State<MainScreen> {
               icon: Icon(Icons.video_library), label: 'Video'),
           NavigationDestination(
               icon: Icon(Icons.science), label: 'Experiences'),
+          NavigationDestination(icon: Icon(Icons.mail), label: 'Newsletters'),
           NavigationDestination(
               icon: Icon(Icons.settings), label: 'Settings'),
         ],

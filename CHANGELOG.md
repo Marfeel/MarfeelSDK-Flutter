@@ -1,6 +1,7 @@
 ## 0.2.5
 
 - Newsletters: `Newsletters.getNewsletters` lists the newsletters of your site with the reader's `state` and `subscribersOnly`, `Newsletters.getSampleEdition` returns the HTML of the latest sent edition, and `Newsletters.subscribe` subscribes the reader, with the same answers as the web SDK. A failed call throws a `NewsletterException` with the HTTP `status` and a `message`; each call has a limit of 3 seconds.
+- **Breaking (iOS setup)**: `MarfeelSDK-iOS` is not on the CocoaPods trunk after 2.19.1. Add `pod 'MarfeelSDK-iOS', :git => 'https://github.com/Marfeel/MarfeelSDK-iOS.git', :tag => '2.20.0'` to the `Runner` target of your `ios/Podfile`, then run `pod update MarfeelSDK-iOS` in the `ios` folder. Without the line, `pod install` cannot resolve the dependency.
 - iOS: fixes a crash a few seconds after launch with `enableCdp: true` (in `MarfeelSDK-iOS` 2.18.14 to 2.19.2).
 - Android: bumped `com.marfeel.compass:views` to `1.20.0`.
 - iOS: bumped `MarfeelSDK-iOS` to `~> 2.20.0`.

@@ -8,6 +8,7 @@ class Newsletter {
   final List<String> tags;
 
   /// The schedule as stored. The hour and minute of each slot are in [timezone].
+  /// A whole number is an `int`.
   final Map<String, dynamic>? schedule;
 
   /// IANA zone of the schedule.
@@ -66,6 +67,11 @@ class Newsletter {
   static dynamic _plain(dynamic value) {
     if (value is Map) return _plainMap(value);
     if (value is List) return value.map(_plain).toList();
+    // Android gives a whole number as an int also when the server wrote 5.0; iOS gives a
+    // double. Make them equal, so that `as int` works on both.
+    if (value is double && value.isFinite && value == value.truncateToDouble()) {
+      return value.toInt();
+    }
     return value;
   }
 }

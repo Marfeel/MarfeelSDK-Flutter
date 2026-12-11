@@ -39,6 +39,7 @@ import com.marfeel.compass.newsletter.model.NewsletterConsent
 import com.marfeel.compass.newsletter.model.NewsletterException
 import com.marfeel.compass.tracker.CompassTracking
 import com.marfeel.compass.tracker.multimedia.MultimediaTracking
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -1019,9 +1020,14 @@ class MarfeelSdkPlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
                 withContext(Dispatchers.Main) { result.success(value) }
             } catch (e: NewsletterException) {
                 withContext(Dispatchers.Main) { result.error("NEWSLETTER_ERROR", e.message, e.status) }
+            } catch (e: CancellationException) {
+                // The engine detached: there is nobody to answer.
+                throw e
             } catch (e: Exception) {
                 Log.e(TAG, "newsletters error: ${e.message}", e)
-                withContext(Dispatchers.Main) { result.error("NEWSLETTER_ERROR", e.message, null) }
+                withContext(Dispatchers.Main) {
+                    result.error("NEWSLETTER_ERROR", e.message ?: e.javaClass.simpleName, null)
+                }
             }
         }
     }

@@ -28,6 +28,8 @@ class _NewslettersScreenState extends State<NewslettersScreen> {
       text = await call();
     } on NewsletterException catch (e) {
       text = 'Error (status ${e.status ?? 'none'}): ${e.message}';
+    } catch (e) {
+      text = 'Error: $e';
     }
     if (mounted) setState(() => _result = text);
   }
@@ -43,7 +45,10 @@ class _NewslettersScreenState extends State<NewslettersScreen> {
       });
 
   void _sample() {
-    if (_listed.isEmpty) return;
+    if (_listed.isEmpty) {
+      setState(() => _result = 'Tap List first');
+      return;
+    }
     final first = _listed.first;
     _run('Loading…', () async {
       final html = await Newsletters.getSampleEdition(first.id);
@@ -53,7 +58,10 @@ class _NewslettersScreenState extends State<NewslettersScreen> {
   }
 
   void _subscribe() {
-    if (_listed.isEmpty) return;
+    if (_listed.isEmpty) {
+      setState(() => _result = 'Tap List first');
+      return;
+    }
     final first = _listed.first;
     _run('Subscribing…', () async {
       final results =

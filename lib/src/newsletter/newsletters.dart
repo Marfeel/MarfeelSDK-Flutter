@@ -10,7 +10,8 @@ import 'models.dart';
 /// Each call has a limit of 3 seconds and throws a [NewsletterException] when
 /// it fails: with the HTTP status when the server answered, without it for a
 /// timeout, a network error or an SDK that is not initialized. Catch it and
-/// keep the screen usable without the newsletter block.
+/// keep the screen usable without the newsletter block. An error of the
+/// channel itself (a platform with no plugin, for example) is not changed.
 class Newsletters {
   Newsletters._();
 

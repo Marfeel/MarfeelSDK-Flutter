@@ -86,6 +86,27 @@ void main() {
       expect(slot['minute'], 30);
     });
 
+    test('a whole number that arrives as a double is an int', () async {
+      responder = (_) => [
+            {
+              'id': 'daily',
+              'name': 'Daily',
+              'schedule': {
+                'slots': [
+                  {'hour': 5.0, 'minute': 30.5}
+                ],
+              },
+            }
+          ];
+
+      final schedule = (await Newsletters.getNewsletters()).first.schedule!;
+      final slot = (schedule['slots'] as List).first as Map<String, dynamic>;
+
+      expect(slot['hour'], isA<int>());
+      expect(slot['hour'], 5);
+      expect(slot['minute'], 30.5);
+    });
+
     test('a newsletter with only id and name gets the defaults', () async {
       responder = (_) => [
             {'id': 'weekly', 'name': 'Weekly'}

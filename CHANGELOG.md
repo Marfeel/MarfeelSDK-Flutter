@@ -1,6 +1,7 @@
 ## 0.2.6
 
-- **Android setup**: the native SDK is now served from `https://maven.mrf.io/`. Replace `https://repositories.mrf.io/nexus/repository/mvn-marfeel-public/` with that URL in the `repositories` block of your app's `android/build.gradle`. The earlier repository will stop being public.
+- **Android setup**: the native SDK is now served from `https://maven.mrf.io/`. Replace `https://repositories.mrf.io/nexus/repository/mvn-marfeel-public/` with that URL where your app declares its repositories (`android/build.gradle`, `android/build.gradle.kts` or `android/settings.gradle`). The earlier repository will stop being public. Apps on an earlier version of this plugin must make the same change: the new repository has all the versions of the native SDK.
+- Android: a test group that takes its variant from a site cookie leaves the app reader out of the test.
 - Android: bumped `com.marfeel.compass:views` to `1.20.2`.
 
 ## 0.2.5

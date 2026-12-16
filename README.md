@@ -32,7 +32,9 @@ allprojects {
 }
 ```
 
-If your app has `https://repositories.mrf.io/nexus/repository/mvn-marfeel-public/` from an earlier version of this guide, replace it with the URL above. The earlier repository will stop being public.
+In a Kotlin file (`android/build.gradle.kts`), the line is `maven { url = uri("https://maven.mrf.io/") }`. If your app declares its repositories in `android/settings.gradle` (`dependencyResolutionManagement`), add the line there.
+
+If your app has `https://repositories.mrf.io/nexus/repository/mvn-marfeel-public/` from an earlier version of this guide, replace it with the URL above. The earlier repository will stop being public, and it does not have the version of the native SDK that this plugin needs.
 
 ### iOS setup
 

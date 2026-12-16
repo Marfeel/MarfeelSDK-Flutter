@@ -1,3 +1,8 @@
+## 0.2.6
+
+- **Android setup**: the native SDK is now served from `https://maven.mrf.io/`. Replace `https://repositories.mrf.io/nexus/repository/mvn-marfeel-public/` with that URL in the `repositories` block of your app's `android/build.gradle`. The earlier repository will stop being public.
+- Android: bumped `com.marfeel.compass:views` to `1.20.2`.
+
 ## 0.2.5
 
 - Newsletters: `Newsletters.getNewsletters` lists the newsletters of your site with the reader's `state` and `subscribersOnly`, `Newsletters.getSampleEdition` returns the HTML of the latest sent edition, and `Newsletters.subscribe` subscribes the reader, with the same answers as the web SDK. A failed call throws a `NewsletterException` with the HTTP `status` and a `message`; each call has a limit of 3 seconds.

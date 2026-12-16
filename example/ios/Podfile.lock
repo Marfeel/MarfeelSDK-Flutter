@@ -1,6 +1,6 @@
 PODS:
   - Flutter (1.0.0)
-  - marfeel_sdk (0.2.5):
+  - marfeel_sdk (0.2.6):
     - Flutter
     - MarfeelSDK-iOS (~> 2.20.0)
   - MarfeelSDK-iOS (2.20.0)
@@ -26,7 +26,7 @@ CHECKOUT OPTIONS:
 
 SPEC CHECKSUMS:
   Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
-  marfeel_sdk: 1f0afc74c67b00aa6e0d37b90a01904902744f19
+  marfeel_sdk: 985b0f877517656a0ac6d08fac06b1d7fb72e4ce
   MarfeelSDK-iOS: 1fbc10da89e93d96630dd0339c169a39ce04f03e
 
 PODFILE CHECKSUM: bbc769d512712240986e3aa506362003f25894b2

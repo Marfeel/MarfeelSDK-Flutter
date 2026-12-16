@@ -42,7 +42,7 @@ The plugin uses Flutter's **MethodChannel** (`com.marfeel.sdk/compass`) for Dart
 - **iOS** (`ios/Classes/MarfeelSdkPlugin.swift`) — Swift plugin mapping method channel calls to `CompassTracker`/`CompassTrackerMultimedia`.
 
 ### Native SDK dependencies
-- Android: `com.marfeel.compass:views:1.20.0` (from `https://repositories.mrf.io/nexus/repository/mvn-marfeel-public/`)
+- Android: `com.marfeel.compass:views:1.20.2` (from `https://maven.mrf.io/`)
 - iOS: `MarfeelSDK-iOS ~> 2.20.0` (CocoaPods). The trunk has no version after 2.19.1, so an app (and `example/ios/Podfile`) must add `pod 'MarfeelSDK-iOS', :git => ..., :tag => '2.20.0'` for the dependency to resolve.
 
 Experiments are evaluated by the native SDKs (Android ≥ 1.19.0, iOS ≥ 2.19.0). The control arm of an experiment is returned by `Experiences.fetchExperiences` like any other experience, marked with `experimentation` (`Experimentation(isControl, name)`, `null` outside an experiment); both plugins encode it in `encodeExperience`. The plugins keep the native `Experience` objects in a cache keyed by id, so `Experiences.track*` calls made from Dart still send the test version (`tv`).

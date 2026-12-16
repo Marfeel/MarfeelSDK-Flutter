@@ -15,7 +15,7 @@ Flutter plugin for the [Marfeel Compass](https://www.marfeel.com) analytics SDK.
 
 ```yaml
 dependencies:
-  marfeel_sdk: ^0.2.5
+  marfeel_sdk: ^0.2.6
 ```
 
 ### Android setup
@@ -27,10 +27,14 @@ allprojects {
     repositories {
         google()
         mavenCentral()
-        maven { url "https://repositories.mrf.io/nexus/repository/mvn-marfeel-public/" }
+        maven { url "https://maven.mrf.io/" }
     }
 }
 ```
+
+In a Kotlin file (`android/build.gradle.kts`), the line is `maven { url = uri("https://maven.mrf.io/") }`. If your app declares its repositories in `android/settings.gradle` (`dependencyResolutionManagement`), add the line there.
+
+If your app has `https://repositories.mrf.io/nexus/repository/mvn-marfeel-public/` from an earlier version of this guide, replace it with the URL above. The earlier repository will stop being public, and it does not have the version of the native SDK that this plugin needs.
 
 ### iOS setup
 

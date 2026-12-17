@@ -24,7 +24,7 @@ class Newsletters {
   /// The newsletters that the site lists on its subscription page.
   ///
   /// Each one has a `state` only when the SDK already has the master id of the
-  /// reader: it was initialized with `enableCdp: true`, the reader did not
+  /// reader: the CDP is enabled for the site, the reader did not
   /// refuse consent, and a resolve ended. The call does not wait for it.
   static Future<List<Newsletter>> getNewsletters() async {
     final result = await _call<List<dynamic>>('newsletters.getNewsletters');

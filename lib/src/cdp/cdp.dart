@@ -8,11 +8,12 @@ import 'models.dart';
 /// host-pushed segments + properties, Server Segments / Properties mirrored
 /// from the CDP, server-authoritative meters and publisher consents.
 ///
-/// The identity subsystem is inert unless it was opted in at
-/// `CompassTracking.initialize(..., enableCdp: true)` **and** personalization
-/// consent is present. Otherwise every identity method below no-ops / returns
+/// The identity subsystem is inert unless the CDP is enabled for the site in
+/// Marfeel **and** personalization consent is present. The SDK reads the site
+/// setting by itself. Otherwise every identity method below no-ops / returns
 /// empty and no network call is made. The publisher-consent methods
-/// ([trackConsent], [getConsent], [hasConsent]) are gated on `enableCdp` only.
+/// ([trackConsent], [getConsent], [hasConsent]) are gated on the site setting
+/// only.
 /// The CDP is strictly fail-open — a CDP outage never breaks page tracking.
 ///
 /// All methods are asynchronous because they cross the platform method channel,

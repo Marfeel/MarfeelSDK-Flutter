@@ -24,19 +24,6 @@ void main() {
         .setMockMethodCallHandler(MarfeelSdkChannel.channel, null);
   });
 
-  group('initialize enableCdp', () {
-    test('defaults to false', () {
-      CompassTracking.initialize('123');
-      expect(calls.last.method, 'initialize');
-      expect((calls.last.arguments as Map)['enableCdp'], false);
-    });
-
-    test('forwards true', () {
-      CompassTracking.initialize('123', enableCdp: true);
-      expect((calls.last.arguments as Map)['enableCdp'], true);
-    });
-  });
-
   group('identity', () {
     test('setIdentity sends type/value/isDeterministic and completes',
         () async {

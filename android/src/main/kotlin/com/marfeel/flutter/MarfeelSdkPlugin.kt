@@ -97,14 +97,13 @@ class MarfeelSdkPlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
             "initialize" -> {
                 val accountId = call.argument<String>("accountId")!!
                 val pageTechnology = call.argument<Int>("pageTechnology")
-                val enableCdp = call.argument<Boolean>("enableCdp") ?: false
                 val context = binding?.applicationContext ?: return result.error("NO_CONTEXT", "No application context", null)
                 mainHandler.post {
                     try {
                         if (pageTechnology != null) {
-                            CompassTracking.initialize(context, accountId, pageTechnology, enableCdp)
+                            CompassTracking.initialize(context, accountId, pageTechnology)
                         } else {
-                            CompassTracking.initialize(context, accountId, enableCdp = enableCdp)
+                            CompassTracking.initialize(context, accountId)
                         }
                         result.success(null)
                     } catch (e: Exception) {

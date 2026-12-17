@@ -15,7 +15,7 @@ Flutter plugin for the [Marfeel Compass](https://www.marfeel.com) analytics SDK.
 
 ```yaml
 dependencies:
-  marfeel_sdk: ^0.2.6
+  marfeel_sdk: ^0.3.0
 ```
 
 ### Android setup
@@ -41,7 +41,7 @@ If your app has `https://repositories.mrf.io/nexus/repository/mvn-marfeel-public
 The native iOS SDK is no longer published to the CocoaPods trunk (its last version there is 2.19.1). Add its git tag to the target of your app in `ios/Podfile`, so CocoaPods can install the version this plugin needs:
 
 ```ruby
-pod 'MarfeelSDK-iOS', :git => 'https://github.com/Marfeel/MarfeelSDK-iOS.git', :tag => '2.20.0'
+pod 'MarfeelSDK-iOS', :git => 'https://github.com/Marfeel/MarfeelSDK-iOS.git', :tag => '2.21.0'
 ```
 
 If your `Podfile.lock` has an earlier version, run `pod update MarfeelSDK-iOS` in the `ios` folder. The tag must be the version of `MarfeelSDK-iOS` that the installed plugin needs: change it when you update the plugin.
@@ -65,7 +65,7 @@ end
 ```dart
 import 'package:marfeel_sdk/marfeel_sdk.dart';
 
-// Initialize the SDK (pass enableCdp: true to opt into the CDP subsystem)
+// Initialize the SDK
 CompassTracking.initialize('YOUR_ACCOUNT_ID');
 CompassTracking.setConsent(true);
 CompassTracking.setLandingPage('https://yoursite.com/');
@@ -178,14 +178,25 @@ outage never breaks tracking.
 The identity subsystem is gated behind **two** conditions — both must hold or
 every identity call no-ops and no network request is made:
 
-1. The `enableCdp: true` opt-in at `initialize`.
+1. CDP is enabled for your site in Marfeel.
 2. Personalization consent (`CompassTracking.setConsent(true)`).
 
 ```dart
-// Opt in at initialization
-CompassTracking.initialize('YOUR_ACCOUNT_ID', enableCdp: true);
+CompassTracking.initialize('YOUR_ACCOUNT_ID');
 CompassTracking.setConsent(true);
 ```
+
+The SDK reads the site setting by itself, there is nothing to pass at
+`initialize`:
+
+- On the first launch the CDP is off until the answer arrives, then it turns on
+  in the same session.
+- On later launches the SDK starts with the answer stored on the device.
+- The SDK asks for the setting again at most every 30 minutes.
+- When the setting turns off, the CDP stops at the next app start.
+
+Migration from 0.2.x: `initialize` has no `enableCdp` parameter. Delete it from
+your call.
 
 #### Identity
 
@@ -251,7 +262,8 @@ segments the user var `mrf_tooManySegments` is set to `"true"`.
 #### Publisher consents
 
 Publisher consents (a privacy policy, a newsletter opt-in) are unrelated to the
-CMP consent set through `setConsent`. They only require `enableCdp: true`.
+CMP consent set through `setConsent`. They only require that CDP is enabled
+for your site.
 
 ```dart
 final record = await Cdp.trackConsent(CdpConsent(
@@ -319,7 +331,7 @@ try {
 }
 ```
 
-- `state` is `subscribed` or `not_subscribed`. It is there only when the SDK already has the reader's Master ID: initialize with `enableCdp: true` and track a page or a screen first. The SDK does not wait for it.
+- `state` is `subscribed` or `not_subscribed`. It is there only when the SDK already has the reader's Master ID: CDP must be enabled for your site, and your app must track a page or a screen first. The SDK does not wait for it.
 - `subscribersOnly` is display data only. `subscribe` does not check membership: for newsletters reserved to members, subscribe from your server.
 - `accepted` does not confirm that the reader is subscribed: call `getNewsletters` again.
 - Each call has a limit of 3 seconds. A failed call throws a `NewsletterException` with the HTTP `status` (`400`, `403`, `404`, `429`, `503`) and a `message`. `status` is `null` for a timeout (message `timeout`), a network error, or an SDK that is not initialized.

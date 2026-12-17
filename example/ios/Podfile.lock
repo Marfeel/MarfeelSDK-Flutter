@@ -1,14 +1,14 @@
 PODS:
   - Flutter (1.0.0)
-  - marfeel_sdk (0.2.6):
+  - marfeel_sdk (0.3.0):
     - Flutter
-    - MarfeelSDK-iOS (~> 2.20.0)
-  - MarfeelSDK-iOS (2.20.0)
+    - MarfeelSDK-iOS (~> 2.21.0)
+  - MarfeelSDK-iOS (2.21.0)
 
 DEPENDENCIES:
   - Flutter (from `Flutter`)
   - marfeel_sdk (from `.symlinks/plugins/marfeel_sdk/ios`)
-  - MarfeelSDK-iOS (from `https://github.com/Marfeel/MarfeelSDK-iOS.git`, tag `2.20.0`)
+  - MarfeelSDK-iOS (from `https://github.com/Marfeel/MarfeelSDK-iOS.git`, tag `2.21.0`)
 
 EXTERNAL SOURCES:
   Flutter:
@@ -17,18 +17,18 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/marfeel_sdk/ios"
   MarfeelSDK-iOS:
     :git: https://github.com/Marfeel/MarfeelSDK-iOS.git
-    :tag: 2.20.0
+    :tag: 2.21.0
 
 CHECKOUT OPTIONS:
   MarfeelSDK-iOS:
     :git: https://github.com/Marfeel/MarfeelSDK-iOS.git
-    :tag: 2.20.0
+    :tag: 2.21.0
 
 SPEC CHECKSUMS:
   Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
-  marfeel_sdk: 985b0f877517656a0ac6d08fac06b1d7fb72e4ce
-  MarfeelSDK-iOS: 1fbc10da89e93d96630dd0339c169a39ce04f03e
+  marfeel_sdk: 858d7ff76c0e1b0fd6008dc348165e68ef174f12
+  MarfeelSDK-iOS: ad1d513753befd09e0f67b76fc6426486bb6803f
 
-PODFILE CHECKSUM: bbc769d512712240986e3aa506362003f25894b2
+PODFILE CHECKSUM: 009994204e44b4a8e74a9ebce891c75e93b63039
 
 COCOAPODS: 1.16.2

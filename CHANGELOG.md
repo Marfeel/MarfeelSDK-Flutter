@@ -1,3 +1,10 @@
+## 0.3.0
+
+- **Breaking**: the CDP follows the setting of your site in Marfeel. `initialize` has no `enableCdp` parameter any more: delete it from your call. The SDK reads the setting by itself: on the first launch the CDP is off until the answer arrives, then it turns on in the same session; later launches start with the stored answer, and the SDK asks again at most every 30 minutes. When the setting turns off, the CDP stops at the next app start. Personalization consent still applies.
+- **iOS setup**: change the tag of `MarfeelSDK-iOS` in your `ios/Podfile` to `2.21.0`, then run `pod update MarfeelSDK-iOS` in the `ios` folder.
+- Android: bumped `com.marfeel.compass:views` to `1.21.0`.
+- iOS: bumped `MarfeelSDK-iOS` to `~> 2.21.0`.
+
 ## 0.2.6
 
 - **Android setup**: the native SDK is now served from `https://maven.mrf.io/`. Replace `https://repositories.mrf.io/nexus/repository/mvn-marfeel-public/` with that URL where your app declares its repositories (`android/build.gradle`, `android/build.gradle.kts` or `android/settings.gradle`). The earlier repository will stop being public. Apps on an earlier version of this plugin must make the same change: the new repository has all the versions of the native SDK.

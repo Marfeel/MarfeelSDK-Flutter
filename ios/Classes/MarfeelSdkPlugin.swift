@@ -19,11 +19,10 @@ public class MarfeelSdkPlugin: NSObject, FlutterPlugin {
         case "initialize":
             let accountId = args?["accountId"] as? String ?? ""
             let accountIdInt = Int(accountId) ?? 0
-            let enableCdp = args?["enableCdp"] as? Bool ?? false
             if let pageTechnology = args?["pageTechnology"] as? Int {
-                CompassTracker.initialize(accountId: accountIdInt, pageTechnology: pageTechnology, enableCdp: enableCdp)
+                CompassTracker.initialize(accountId: accountIdInt, pageTechnology: pageTechnology)
             } else {
-                CompassTracker.initialize(accountId: accountIdInt, enableCdp: enableCdp)
+                CompassTracker.initialize(accountId: accountIdInt)
             }
             result(nil)
 
